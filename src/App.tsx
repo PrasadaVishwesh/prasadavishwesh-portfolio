@@ -87,7 +87,8 @@ const AnimatedRoutes = () => {
 
 const App = () => {
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
+    const savedTheme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+    document.documentElement.classList.remove("light", "dark");
     document.documentElement.classList.add(savedTheme);
   }, []);
 

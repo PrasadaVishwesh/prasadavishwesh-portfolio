@@ -14,11 +14,11 @@ const About = () => {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="about" ref={ref} className="border-b border-border py-16 sm:py-20">
+    <section id="about" ref={ref} className="border-b border-border py-16 sm:py-24">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }} className="grid gap-8 lg:grid-cols-[0.45fr_1.3fr_0.55fr] lg:gap-12">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-primary">01 / Profile</p>
+            <p className="text-xs font-semibold uppercase text-primary">01 / Profile</p>
             <h2 className="mt-3 text-3xl font-semibold">About me</h2>
           </div>
           <div>
@@ -38,7 +38,7 @@ const About = () => {
             </div>
           </div>
           <figure className="hidden lg:block">
-            <img src={profileImage} alt="Prasada Vishwesh in a dark suit and blue tie" className="aspect-[4/5] w-full rounded-sm object-cover object-[center_30%]" loading="lazy" />
+            <img src={profileImage} alt="Prasada Vishwesh wearing blue-framed glasses and a light-blue shirt" className="aspect-[4/5] w-full rounded-sm object-cover object-[center_30%]" loading="lazy" />
             <figcaption className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">Prasada Vishwesh · AI Engineer</figcaption>
           </figure>
         </motion.div>

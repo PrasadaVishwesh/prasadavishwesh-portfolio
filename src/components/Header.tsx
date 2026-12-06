@@ -10,14 +10,14 @@ const Header = () => {
   const sectionHref = (name: string) => location.pathname === "/" ? `#${name.toLowerCase()}` : `/#${name.toLowerCase()}`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
       <div className="container mx-auto flex min-h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <a href={sectionHref("hero")} className="shrink-0 text-sm font-semibold text-foreground" aria-label="Vishwesh portfolio home">
           PV<span className="ml-1 text-primary">.</span>
         </a>
-        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 whitespace-nowrap lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 whitespace-nowrap lg:flex">
           {navigation.map((item) => (
-            <a key={item} href={sectionHref(item)} className="rounded-sm px-2 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground">
+            <a key={item} href={sectionHref(item)} className="rounded-sm px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground">
               {item}
             </a>
           ))}

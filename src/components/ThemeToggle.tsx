@@ -3,11 +3,13 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    return window.localStorage.getItem("theme") === "light" ? "light" : "dark";
+  });
 
   useEffect(() => {
     const root = window.document.documentElement;
-    const initialTheme = root.classList.contains("dark") ? "dark" : "light";
+    const initialTheme = root.classList.contains("light") ? "light" : "dark";
     setTheme(initialTheme);
   }, []);
 
@@ -15,7 +17,7 @@ export function ThemeToggle() {
     const root = window.document.documentElement;
     const newTheme = theme === "light" ? "dark" : "light";
     
-    root.classList.remove(theme);
+    root.classList.remove("light", "dark");
     root.classList.add(newTheme);
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
@@ -27,7 +29,8 @@ export function ThemeToggle() {
       size="icon"
       onClick={toggleTheme}
       className="hover:scale-110 transition-transform"
-      aria-label="Toggle theme"
+      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      aria-pressed={theme === "dark"}
     >
       {theme === "light" ? (
         <Moon className="h-5 w-5" />
