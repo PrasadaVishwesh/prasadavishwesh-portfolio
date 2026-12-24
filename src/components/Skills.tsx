@@ -93,19 +93,19 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" ref={ref} className="py-20 sm:py-32">
+    <section id="skills" ref={ref} className="border-b border-border py-16 sm:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <div className="text-center mb-16">
+          <div className="mb-10 max-w-3xl sm:mb-14">
             <motion.span
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-sm font-semibold text-accent uppercase tracking-wider"
+              className="text-xs font-semibold uppercase text-primary"
             >
               Technical Expertise
             </motion.span>
@@ -113,7 +113,7 @@ const Skills = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4"
+              className="mt-3 text-3xl font-semibold sm:text-4xl"
             >
               Skills & Technologies
             </motion.h2>
@@ -126,11 +126,10 @@ const Skills = () => {
             transition={{ delay: 0.4 }}
             className="mb-12"
           >
-            <Card className="p-8 bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-sm border-border/50">
-              <h3 className="text-2xl font-bold mb-8 text-center flex items-center justify-center gap-3">
-                <span className="h-1 w-12 rounded-full bg-gradient-primary"></span>
+            <Card className="border-border bg-card p-5 sm:p-8">
+              <h3 className="mb-8 flex items-center gap-3 text-xl font-semibold sm:text-2xl">
+                <span className="h-px w-8 bg-primary sm:w-12"></span>
                 AI/ML Frameworks Proficiency
-                <span className="h-1 w-12 rounded-full bg-gradient-primary"></span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 items-end">
                 {skillCategories
@@ -156,10 +155,10 @@ const Skills = () => {
                             duration: 1,
                             ease: "easeOut",
                           }}
-                          className="w-16 bg-gradient-primary rounded-t-lg relative overflow-hidden group-hover:shadow-glow transition-all duration-300"
+                          className="relative w-16 overflow-hidden rounded-t-sm bg-primary transition-colors duration-300 group-hover:bg-accent"
                         >
                           <motion.div
-                            className="absolute inset-0 bg-gradient-to-t from-accent/30 to-transparent"
+                            className="absolute inset-0 bg-foreground/5"
                             animate={{
                               opacity: [0.3, 0.6, 0.3],
                             }}
@@ -201,9 +200,9 @@ const Skills = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.4 + categoryIdx * 0.08, type: "spring", stiffness: 100 }}
               >
-                <Card className="p-6 h-full hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 bg-card/50 backdrop-blur-sm border-border/50">
+                <Card className="h-full border-border bg-card p-5 transition-colors duration-300 hover:border-primary/40 sm:p-6">
                   <h3 className="text-xl font-bold mb-6 text-foreground flex items-center gap-2">
-                    <span className={`h-1 w-8 rounded-full ${category.color === "accent" ? "bg-accent" : "bg-primary"}`}></span>
+                    <span className={`h-px w-8 ${category.color === "accent" ? "bg-accent" : "bg-primary"}`}></span>
                     {category.title}
                   </h3>
                   <div className="space-y-4">
@@ -237,11 +236,7 @@ const Skills = () => {
                               duration: 0.8,
                               ease: "easeOut"
                             }}
-                            className={`h-full rounded-full ${
-                              category.color === "accent" 
-                                ? "bg-gradient-to-r from-accent to-accent/70" 
-                                : "bg-gradient-primary"
-                            } group-hover:shadow-glow transition-shadow`}
+                            className={`h-full rounded-full ${category.color === "accent" ? "bg-accent" : "bg-primary"} transition-colors group-hover:opacity-80`}
                           />
                         </div>
                       </motion.div>

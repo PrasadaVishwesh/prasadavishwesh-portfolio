@@ -63,19 +63,19 @@ const Certifications = () => {
   ];
 
   return (
-    <section id="certifications" ref={ref} className="py-20 sm:py-32">
+    <section id="certifications" ref={ref} className="border-b border-border py-16 sm:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <div className="text-center mb-16">
+          <div className="mb-10 max-w-3xl sm:mb-14">
             <motion.span
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-sm font-semibold text-accent uppercase tracking-wider"
+              className="text-xs font-semibold uppercase text-primary"
             >
               Credentials
             </motion.span>
@@ -83,13 +83,13 @@ const Certifications = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4"
+              className="mt-3 text-3xl font-semibold sm:text-4xl"
             >
               Certifications
             </motion.h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 gap-0 border-y border-border md:grid-cols-2 md:gap-x-8 lg:grid-cols-3 lg:gap-x-10">
             {certifications.map((cert, idx) => (
               <motion.div
                 key={cert.title}
@@ -97,20 +97,20 @@ const Certifications = () => {
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: 0.4 + idx * 0.1 }}
               >
-                <Card className="p-6 h-full hover:shadow-glow transition-all duration-300 hover:-translate-y-2 bg-card/50 backdrop-blur-sm border-border/50 group cursor-pointer"
+                <Card className="group h-full cursor-pointer rounded-none border-x-0 border-t-0 border-border bg-transparent p-5 shadow-none transition-colors duration-300 hover:bg-card/70 sm:p-6 lg:even:border-l"
                   onClick={() => window.open(cert.link, "_blank")}
                 >
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <motion.div 
-                      className="p-3 rounded-xl bg-gradient-primary group-hover:shadow-glow transition-all duration-300"
-                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="border border-border bg-secondary p-3 text-primary transition-colors group-hover:border-primary/40"
+                      whileHover={{ y: -2 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       <Award className="h-6 w-6 text-primary-foreground" />
                     </motion.div>
                     <Badge
                       variant="secondary"
-                      className="bg-accent/10 text-accent border border-accent/20"
+                      className="border border-border bg-secondary text-secondary-foreground"
                     >
                       {cert.category}
                     </Badge>

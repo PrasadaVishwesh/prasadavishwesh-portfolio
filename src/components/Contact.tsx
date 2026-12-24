@@ -75,19 +75,19 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" ref={ref} className="py-20 sm:py-32">
+    <section id="contact" ref={ref} className="border-b border-border bg-secondary/30 py-16 sm:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <div className="text-center mb-16">
+          <div className="mb-10 max-w-3xl sm:mb-14">
             <motion.span
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-sm font-semibold text-accent uppercase tracking-wider"
+              className="text-xs font-semibold uppercase text-primary"
             >
               Get In Touch
             </motion.span>
@@ -95,7 +95,7 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-6"
+              className="mt-3 mb-5 text-3xl font-semibold sm:text-4xl"
             >
               Let's Work Together
             </motion.h2>
@@ -103,7 +103,7 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.4 }}
-              className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6"
+              className="mb-6 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base"
             >
               Interested in AI collaboration or have a project in mind? Let's connect!
             </motion.p>
@@ -132,9 +132,9 @@ const Contact = () => {
               transition={{ delay: 0.5 }}
               className="lg:col-span-1 space-y-6"
             >
-              <Card className="p-6 bg-card/50 backdrop-blur-sm border-border/50">
+              <Card className="border-border bg-card p-5 shadow-none sm:p-6">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-gradient-primary">
+                  <div className="border border-border bg-secondary p-3 text-primary">
                     <Mail className="h-5 w-5 text-primary-foreground" />
                   </div>
                   <div>
@@ -149,9 +149,9 @@ const Contact = () => {
                 </div>
               </Card>
 
-              <Card className="p-6 bg-card/50 backdrop-blur-sm border-border/50">
+              <Card className="border-border bg-card p-5 shadow-none sm:p-6">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-xl bg-gradient-primary">
+                  <div className="border border-border bg-secondary p-3 text-primary">
                     <MapPin className="h-5 w-5 text-primary-foreground" />
                   </div>
                   <div>
@@ -170,7 +170,7 @@ const Contact = () => {
               transition={{ delay: 0.5 }}
               className="lg:col-span-2"
             >
-              <Card className="p-8 bg-card/50 backdrop-blur-sm border-border/50">
+              <Card className="border-border bg-card p-5 shadow-none sm:p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Honeypot field - hidden from users, catches bots */}
                   <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -192,7 +192,7 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="Your name"
                       required
-                      className="bg-background/50"
+                    className="border-input bg-background"
                     />
                   </div>
                   <div className="space-y-2">
@@ -205,7 +205,7 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="your.email@example.com"
                       required
-                      className="bg-background/50"
+                      className="border-input bg-background"
                     />
                   </div>
                   <div className="space-y-2">
@@ -218,7 +218,7 @@ const Contact = () => {
                       placeholder="Tell me about your project or opportunity..."
                       rows={6}
                       required
-                      className="bg-background/50 resize-none"
+                      className="border-input bg-background resize-none"
                     />
                   </div>
                   <Button

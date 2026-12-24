@@ -55,19 +55,19 @@ const Blog = () => {
   };
 
   return (
-    <section id="blog" ref={ref} className="py-20 sm:py-32 bg-muted/30">
+    <section id="blog" ref={ref} className="border-b border-border py-16 sm:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <div className="text-center mb-16">
+          <div className="mb-10 max-w-3xl sm:mb-14">
             <motion.span
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-sm font-semibold text-accent uppercase tracking-wider"
+              className="text-xs font-semibold uppercase text-primary"
             >
               Insights & Learning
             </motion.span>
@@ -75,7 +75,7 @@ const Blog = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4"
+              className="mt-3 text-3xl font-semibold sm:text-4xl"
             >
               Blog & Articles
             </motion.h2>
@@ -89,7 +89,7 @@ const Blog = () => {
             </motion.p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 gap-0 border-y border-border lg:grid-cols-2 lg:gap-x-10">
             {articles.map((article, idx) => {
               const IconComponent = article.icon;
               return (
@@ -100,17 +100,17 @@ const Blog = () => {
                   transition={{ delay: 0.5 + idx * 0.1 }}
                 >
                   <Card
-                    className={`group p-6 h-full bg-card/50 backdrop-blur-sm border-border/50 hover:shadow-glow transition-all duration-300 hover:-translate-y-2 cursor-pointer ${
-                      article.featured ? "lg:col-span-2 ring-1 ring-accent/20" : ""
+                    className={`group h-full cursor-pointer rounded-none border-x-0 border-t-0 border-border bg-transparent p-5 shadow-none transition-colors duration-300 hover:bg-card/70 sm:p-6 lg:even:border-l ${
+                      article.featured ? "lg:col-span-2 lg:border-l-0" : ""
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       <motion.div
-                        className="p-3 rounded-xl bg-gradient-primary shrink-0"
-                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        className="shrink-0 border border-border bg-secondary p-3 text-primary"
+                        whileHover={{ y: -2 }}
                         transition={{ type: "spring", stiffness: 300 }}
                       >
-                        <IconComponent className="h-6 w-6 text-white" />
+                        <IconComponent className="h-6 w-6 text-primary" />
                       </motion.div>
                       
                       <div className="flex-1 min-w-0">

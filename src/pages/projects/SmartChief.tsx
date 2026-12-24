@@ -147,9 +147,9 @@ const useRecipeManager = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="pt-20">
+      <main>
         {/* Hero Section */}
-        <section className="py-12 sm:py-20 bg-gradient-subtle">
+        <section className="border-b border-border bg-secondary/30 py-12 sm:py-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -165,7 +165,7 @@ const useRecipeManager = () => {
                 Back to Portfolio
               </Button>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+              <h1 className="mb-6 text-4xl font-semibold sm:text-5xl md:text-6xl">
                 Smart Chief: AI Recipe & Nutrition App
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mb-8">
@@ -176,7 +176,7 @@ const useRecipeManager = () => {
 
               <div className="flex flex-wrap gap-3 mb-8">
                 {techStack.map((tech) => (
-                  <Badge key={tech} variant="secondary" className="bg-primary/10 text-primary border border-primary/20">
+                  <Badge key={tech} variant="secondary" className="border border-border bg-secondary text-secondary-foreground">
                     {tech}
                   </Badge>
                 ))}
@@ -212,9 +212,9 @@ const useRecipeManager = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
                 >
-                  <Card className="p-6 h-full hover:shadow-glow transition-all bg-card/50 backdrop-blur-sm group">
+                  <Card className="h-full border-border bg-card p-5 shadow-none sm:p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-xl bg-gradient-primary group-hover:shadow-glow transition-all">
+                      <div className="border border-border bg-secondary p-3 text-primary">
                         <feature.icon className="h-6 w-6 text-primary-foreground" />
                       </div>
                       <div className="flex-1">
@@ -230,7 +230,7 @@ const useRecipeManager = () => {
         </section>
 
         {/* Technical Implementation */}
-        <section className="py-16 bg-gradient-subtle">
+        <section className="border-y border-border bg-secondary/30 py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-12 text-center">Technical Implementation</h2>
             <div className="max-w-5xl mx-auto space-y-8">
@@ -241,8 +241,8 @@ const useRecipeManager = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.2 }}
                 >
-                  <Card className="overflow-hidden bg-card/50 backdrop-blur-sm">
-                    <div className="bg-accent/10 px-6 py-4 border-b border-border/50">
+                  <Card className="overflow-hidden border-border bg-card shadow-none">
+                    <div className="border-b border-border bg-secondary px-5 py-4 sm:px-6">
                       <h3 className="text-lg font-bold">{snippet.title}</h3>
                       <Badge variant="secondary" className="mt-2">{snippet.language}</Badge>
                     </div>
@@ -263,8 +263,8 @@ const useRecipeManager = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-8 text-center">Project Outcomes & User Flow</h2>
             <div className="max-w-4xl mx-auto space-y-6">
-              <Card className="p-8 bg-card/50 backdrop-blur-sm">
-                <h3 className="text-xl font-bold mb-4 text-accent">User Flow</h3>
+              <Card className="border-border bg-card p-5 shadow-none sm:p-8">
+                <h3 className="mb-4 text-xl font-bold text-primary">User Flow</h3>
                 <ul className="space-y-3">
                   {[
                     "User enters a food item in the search bar",
@@ -280,7 +280,7 @@ const useRecipeManager = () => {
                       transition={{ delay: idx * 0.1 }}
                       className="flex items-start gap-3"
                     >
-                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-accent font-bold flex-shrink-0">
+                      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center border border-primary/40 bg-secondary font-bold text-primary">
                         {idx + 1}
                       </div>
                       <p className="text-muted-foreground leading-relaxed mt-1">{step}</p>
@@ -289,7 +289,7 @@ const useRecipeManager = () => {
                 </ul>
               </Card>
 
-              <Card className="p-8 bg-card/50 backdrop-blur-sm">
+              <Card className="border-border bg-card p-5 shadow-none sm:p-8">
                 <h3 className="text-xl font-bold mb-4 text-primary">Key Achievements</h3>
                 <ul className="space-y-3">
                   {[

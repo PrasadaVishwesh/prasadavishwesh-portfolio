@@ -102,19 +102,19 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" ref={ref} className="py-20 sm:py-32 bg-gradient-subtle">
+    <section id="projects" ref={ref} className="border-y border-border bg-secondary/30 py-16 sm:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <div className="text-center mb-16">
+          <div className="mb-10 max-w-3xl sm:mb-14">
             <motion.span
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-sm font-semibold text-accent uppercase tracking-wider"
+              className="text-xs font-semibold uppercase text-primary"
             >
               Featured Work
             </motion.span>
@@ -122,13 +122,13 @@ const Projects = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4"
+              className="mt-3 text-3xl font-semibold sm:text-4xl"
             >
               Projects
             </motion.h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 gap-0 border-y border-border lg:grid-cols-2 lg:gap-x-10">
             {projects.map((project, idx) => (
               <motion.div
                 key={project.title}
@@ -136,7 +136,7 @@ const Projects = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.4 + idx * 0.2 }}
               >
-                <Card className="p-8 h-full flex flex-col hover:shadow-glow transition-all duration-500 hover:-translate-y-2 bg-card/50 backdrop-blur-sm border-border/50 group">
+                <Card className="flex h-full flex-col rounded-none border-x-0 border-t-0 border-border bg-transparent p-5 shadow-none transition-colors duration-300 hover:bg-card/70 sm:p-7 lg:border-t-0 lg:even:border-l">
                   <div className="mb-6">
                     <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
                       {project.title}
@@ -151,7 +151,7 @@ const Projects = () => {
                       <Badge
                         key={tech}
                         variant="secondary"
-                        className="bg-primary/10 text-primary border border-primary/20 hover:scale-105 transition-transform"
+                        className="border border-border bg-secondary text-secondary-foreground"
                       >
                         {tech}
                       </Badge>
@@ -181,7 +181,7 @@ const Projects = () => {
                       className="flex gap-4 mb-6"
                     >
                       {project.metrics.map((metric, metricIdx) => (
-                        <div key={metricIdx} className="flex-1 p-3 rounded-lg bg-accent/5 border border-accent/20">
+                        <div key={metricIdx} className="flex-1 border-l border-primary/60 px-3 py-2">
                           <div className="text-xs text-muted-foreground mb-1">{metric.label}</div>
                           <div className="text-xl font-bold text-accent">{metric.value}</div>
                         </div>

@@ -40,19 +40,19 @@ const Experience = () => {
   ];
 
   return (
-    <section id="experience" ref={ref} className="py-20 sm:py-32 bg-gradient-subtle">
+    <section id="experience" ref={ref} className="border-b border-border bg-secondary/30 py-16 sm:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
-          <div className="text-center mb-16">
+          <div className="mb-10 max-w-3xl sm:mb-14">
             <motion.span
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.2 }}
-              className="text-sm font-semibold text-accent uppercase tracking-wider"
+              className="text-xs font-semibold uppercase text-primary"
             >
               My Journey
             </motion.span>
@@ -60,7 +60,7 @@ const Experience = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4"
+              className="mt-3 text-3xl font-semibold sm:text-4xl"
             >
               Education & Experience
             </motion.h2>
@@ -75,7 +75,7 @@ const Experience = () => {
                 transition={{ delay: 0.4 + idx * 0.2, type: "spring", stiffness: 80 }}
                 className="relative pl-8 pb-12 last:pb-0"
               >
-                <div className="absolute left-0 top-0 h-full w-px bg-gradient-primary opacity-30" />
+                <div className="absolute left-0 top-0 h-full w-px bg-border" />
                 <motion.div
                   initial={{ scale: 0, rotate: 0 }}
                   animate={isInView ? { scale: 1, rotate: 360 } : {}}
@@ -85,7 +85,7 @@ const Experience = () => {
                     stiffness: 200,
                     duration: 0.6 
                   }}
-                  className="absolute left-[-8px] top-0 w-4 h-4 rounded-full bg-primary shadow-glow"
+                  className="absolute left-[-4px] top-1 h-2 w-2 bg-primary"
                 >
                   <motion.div
                     animate={{ scale: [1, 1.5, 1] }}
@@ -94,15 +94,15 @@ const Experience = () => {
                       repeat: Infinity,
                       repeatType: "reverse" 
                     }}
-                    className="absolute inset-0 rounded-full bg-primary opacity-30"
+                    className="absolute inset-0 bg-primary opacity-30"
                   />
                 </motion.div>
 
-                <Card className="p-6 hover:shadow-glow transition-all duration-300 hover:-translate-y-1 bg-card/50 backdrop-blur-sm border-border/50 group">
+                <Card className="border-border bg-card p-5 shadow-none transition-colors duration-300 hover:border-primary/40 sm:p-6">
                   <div className="flex items-start gap-4">
                     <motion.div 
-                      className="p-3 rounded-xl bg-gradient-primary group-hover:shadow-glow transition-all duration-300"
-                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      className="border border-border bg-secondary p-3 text-primary transition-colors hover:border-primary/40"
+                      whileHover={{ y: -2 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     >
                       <item.icon className="h-6 w-6 text-primary-foreground" />

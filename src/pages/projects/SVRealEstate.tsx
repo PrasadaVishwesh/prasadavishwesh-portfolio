@@ -1,18 +1,12 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { ArrowLeft, ExternalLink, Home, Search, MapPin, Building } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import svRealEstatePreview from "@/assets/sv-real-estate-preview.png";
 
 const SVRealEstate = () => {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   const features = [
     {
@@ -47,29 +41,29 @@ const SVRealEstate = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
+        <div className="container mx-auto flex min-h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+          <button type="button" onClick={() => navigate("/")} aria-label="Return to portfolio" className="text-sm font-semibold text-foreground">PV<span className="ml-1 text-primary">.</span></button>
+          <nav aria-label="Project navigation" className="flex items-center gap-2">
+            <span className="hidden text-xs text-muted-foreground sm:inline">Project / Web Applications</span>
+            <Button variant="outline" size="sm" onClick={() => navigate("/")}>Back to portfolio <ArrowLeft className="h-4 w-4" /></Button>
+          </nav>
+        </div>
+      </header>
       {/* Hero Section */}
-      <section className="relative py-20 sm:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-primary opacity-5" />
+      <section className="relative overflow-hidden border-b border-border py-12 sm:py-20">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Button
-              variant="ghost"
-              onClick={() => navigate("/")}
-              className="mb-8 hover:bg-accent/10"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Portfolio
-            </Button>
-
             <div className="max-w-4xl">
-              <Badge className="mb-4 bg-accent/10 text-accent border-accent/20">
+              <Badge className="mb-4 border border-border bg-secondary text-secondary-foreground">
                 Full-Stack Web Development
               </Badge>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+              <h1 className="mb-6 text-4xl font-semibold sm:text-5xl md:text-6xl">
                 S.V. Real Estate
               </h1>
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
@@ -98,12 +92,11 @@ const SVRealEstate = () => {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="max-w-5xl mx-auto"
           >
-            <div className="relative group">
-              <div className="absolute -inset-2 bg-gradient-primary rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity" />
+            <div className="group">
               <img
-                src={svRealEstatePreview}
+                src="/__l5e/assets-v1/22d6c6d9-390a-4b99-839a-819cadf3dbac/sv-real-estate-preview.png"
                 alt="S.V. Real Estate Homepage Preview"
-                className="relative rounded-2xl shadow-elegant w-full border border-border/50"
+                className="w-full border border-border shadow-elegant transition-transform duration-300 group-hover:scale-[1.005]"
               />
             </div>
             <p className="text-center text-sm text-muted-foreground mt-4">
@@ -114,7 +107,7 @@ const SVRealEstate = () => {
       </section>
 
       {/* Project Info */}
-      <section className="py-16 bg-muted/30">
+      <section className="border-y border-border bg-secondary/30 py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             <motion.div
@@ -122,7 +115,7 @@ const SVRealEstate = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
             >
-              <Card className="p-6 text-center bg-card/50 backdrop-blur-sm border-border/50">
+              <Card className="border-border bg-card p-5 text-left shadow-none">
                 <div className="text-sm text-muted-foreground mb-2">Timeline</div>
                 <div className="text-xl font-bold">Nov 2025 - Present</div>
               </Card>
@@ -132,7 +125,7 @@ const SVRealEstate = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <Card className="p-6 text-center bg-card/50 backdrop-blur-sm border-border/50">
+              <Card className="border-border bg-card p-5 text-left shadow-none">
                 <div className="text-sm text-muted-foreground mb-2">Associated With</div>
                 <div className="text-xl font-bold">Bennett University</div>
               </Card>
@@ -142,7 +135,7 @@ const SVRealEstate = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              <Card className="p-6 text-center bg-card/50 backdrop-blur-sm border-border/50">
+              <Card className="border-border bg-card p-5 text-left shadow-none">
                 <div className="text-sm text-muted-foreground mb-2">Category</div>
                 <div className="text-xl font-bold">Real Estate Platform</div>
               </Card>
@@ -176,10 +169,10 @@ const SVRealEstate = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 + idx * 0.1 }}
                 >
-                  <Card className="p-6 h-full bg-card/50 backdrop-blur-sm border-border/50 hover:shadow-glow transition-all duration-300">
+                  <Card className="h-full border-border bg-card p-5 shadow-none transition-colors hover:border-primary/40">
                     <div className="flex items-start gap-4">
-                      <div className="p-3 rounded-xl bg-gradient-primary shrink-0">
-                        <IconComponent className="h-6 w-6 text-white" />
+                      <div className="shrink-0 border border-border bg-secondary p-3 text-primary">
+                        <IconComponent className="h-6 w-6" />
                       </div>
                       <div>
                         <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
@@ -195,7 +188,7 @@ const SVRealEstate = () => {
       </section>
 
       {/* Tech Stack Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="border-y border-border bg-secondary/30 py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -217,7 +210,7 @@ const SVRealEstate = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4 + idx * 0.1 }}
               >
-                <Card className="p-4 bg-card/50 backdrop-blur-sm border-border/50 hover:shadow-glow transition-all duration-300">
+                <Card className="border-border bg-card p-4 shadow-none transition-colors hover:border-primary/40">
                   <div className="text-lg font-bold">{tech.name}</div>
                   <div className="text-sm text-muted-foreground">{tech.category}</div>
                 </Card>
