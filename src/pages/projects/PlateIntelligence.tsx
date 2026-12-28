@@ -107,7 +107,7 @@ const PlateIntelligence = () => {
         </section>
 
         {/* Metrics Section */}
-        <section className="py-16">
+        <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-8 text-center">Performance Metrics</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
@@ -159,7 +159,7 @@ const PlateIntelligence = () => {
         </section>
 
         {/* Outcomes Section */}
-        <section className="py-16">
+        <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-8 text-center">Project Outcomes</h2>
             <Card className="mx-auto max-w-4xl border-border bg-card p-5 shadow-none sm:p-8">

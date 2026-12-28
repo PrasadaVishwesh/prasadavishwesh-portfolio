@@ -39,10 +39,10 @@ const BackToTop = () => {
           <Button
             onClick={scrollToTop}
             size="icon"
-            className="h-12 w-12 rounded-full bg-gradient-primary shadow-glow hover:shadow-elegant transition-all duration-300 hover:scale-110"
+            className="h-11 w-11 rounded-full border border-border bg-card text-foreground shadow-elegant hover:border-primary hover:text-primary"
             aria-label="Back to top"
           >
-            <ArrowUp className="h-5 w-5 text-primary-foreground" />
+            <ArrowUp className="h-5 w-5" />
           </Button>
         </motion.div>
       )}

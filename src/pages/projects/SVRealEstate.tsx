@@ -4,9 +4,15 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { ArrowLeft, ExternalLink, Home, Search, MapPin, Building } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const SVRealEstate = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const features = [
     {
@@ -41,15 +47,7 @@ const SVRealEstate = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
-        <div className="container mx-auto flex min-h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-          <button type="button" onClick={() => navigate("/")} aria-label="Return to portfolio" className="text-sm font-semibold text-foreground">PV<span className="ml-1 text-primary">.</span></button>
-          <nav aria-label="Project navigation" className="flex items-center gap-2">
-            <span className="hidden text-xs text-muted-foreground sm:inline">Project / Web Applications</span>
-            <Button variant="outline" size="sm" onClick={() => navigate("/")}>Back to portfolio <ArrowLeft className="h-4 w-4" /></Button>
-          </nav>
-        </div>
-      </header>
+      <Header />
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-border py-12 sm:py-20">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
@@ -94,7 +92,7 @@ const SVRealEstate = () => {
           >
             <div className="group">
               <img
-                src="/__l5e/assets-v1/22d6c6d9-390a-4b99-839a-819cadf3dbac/sv-real-estate-preview.png"
+                src="/assets/sv-real-estate-preview.png"
                 alt="S.V. Real Estate Homepage Preview"
                 className="w-full border border-border shadow-elegant transition-transform duration-300 group-hover:scale-[1.005]"
               />
@@ -186,6 +184,7 @@ const SVRealEstate = () => {
           </div>
         </div>
       </section>
+      <Footer />
 
       {/* Tech Stack Section */}
       <section className="border-y border-border bg-secondary/30 py-16">

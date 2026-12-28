@@ -181,7 +181,7 @@ def train_epoch(model, dataloader, optimizer, criterion):
         </section>
 
         {/* Metrics Section */}
-        <section className="py-16">
+        <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-8 text-center">Performance Metrics</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
@@ -233,7 +233,7 @@ def train_epoch(model, dataloader, optimizer, criterion):
         </section>
 
         {/* Technical Deep Dive */}
-        <section className="py-16">
+        <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-12 text-center">Technical Implementation</h2>
             <div className="max-w-5xl mx-auto space-y-8">

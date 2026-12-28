@@ -136,7 +136,7 @@ const Projects = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.4 + idx * 0.2 }}
               >
-                <Card className="flex h-full flex-col rounded-none border-x-0 border-t-0 border-border bg-transparent p-5 shadow-none transition-colors duration-300 hover:bg-card/70 sm:p-7 lg:border-t-0 lg:even:border-l">
+                <Card className="group flex h-full flex-col rounded-none border-x-0 border-t-0 border-border bg-transparent p-5 shadow-none transition-colors duration-300 hover:bg-card/70 sm:p-7 lg:even:border-l">
                   <div className="mb-6">
                     <h3 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">
                       {project.title}
@@ -203,19 +203,17 @@ const Projects = () => {
                       variant="glass"
                       size="sm"
                       className="flex-1 min-w-[110px]"
-                      onClick={() => window.open(project.github, "_blank")}
+                      asChild
                     >
-                      <Github className="h-4 w-4" />
-                      GitHub
+                      <a href={project.github} target="_blank" rel="noopener noreferrer"><Github className="h-4 w-4" />GitHub</a>
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
                       className="flex-1 min-w-[110px]"
-                      onClick={() => window.open(project.demo, "_blank")}
+                      asChild
                     >
-                      <ExternalLink className="h-4 w-4" />
-                      Live Demo
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-4 w-4" />Live Demo</a>
                     </Button>
                   </div>
                 </Card>

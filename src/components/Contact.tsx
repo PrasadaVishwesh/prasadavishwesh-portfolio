@@ -135,7 +135,7 @@ const Contact = () => {
               <Card className="border-border bg-card p-5 shadow-none sm:p-6">
                 <div className="flex items-start gap-4">
                   <div className="border border-border bg-secondary p-3 text-primary">
-                    <Mail className="h-5 w-5 text-primary-foreground" />
+                    <Mail className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="font-bold mb-1">Email</h3>
@@ -152,7 +152,7 @@ const Contact = () => {
               <Card className="border-border bg-card p-5 shadow-none sm:p-6">
                 <div className="flex items-start gap-4">
                   <div className="border border-border bg-secondary p-3 text-primary">
-                    <MapPin className="h-5 w-5 text-primary-foreground" />
+                    <MapPin className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="font-bold mb-1">Location</h3>
@@ -192,7 +192,7 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="Your name"
                       required
-                    className="border-input bg-background"
+                      className="border-input bg-background"
                     />
                   </div>
                   <div className="space-y-2">

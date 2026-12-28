@@ -106,7 +106,7 @@ const Certifications = () => {
                       whileHover={{ y: -2 }}
                       transition={{ type: "spring", stiffness: 300 }}
                     >
-                      <Award className="h-6 w-6 text-primary-foreground" />
+                      <Award className="h-6 w-6" />
                     </motion.div>
                     <Badge
                       variant="secondary"
@@ -124,13 +124,9 @@ const Certifications = () => {
                     variant="ghost"
                     size="sm"
                     className="w-full gap-2 group-hover:bg-accent/10 transition-colors"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.open(cert.link, "_blank");
-                    }}
+                    asChild
                   >
-                    <ExternalLink className="h-3 w-3" />
-                    View Credential
+                    <a href={cert.link} target="_blank" rel="noopener noreferrer"><ExternalLink className="h-3 w-3" />View Credential</a>
                   </Button>
                 </Card>
               </motion.div>

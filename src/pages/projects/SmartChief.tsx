@@ -201,7 +201,7 @@ const useRecipeManager = () => {
         </section>
 
         {/* Features Section */}
-        <section className="py-16">
+        <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-12 text-center">Key Features</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -259,7 +259,7 @@ const useRecipeManager = () => {
         </section>
 
         {/* User Flow & Outcomes */}
-        <section className="py-16">
+        <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold mb-8 text-center">Project Outcomes & User Flow</h2>
             <div className="max-w-4xl mx-auto space-y-6">
