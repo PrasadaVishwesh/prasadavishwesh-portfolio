@@ -144,7 +144,7 @@ const PlateIntelligence = () => {
                   <Card className="h-full border-border bg-card p-5 shadow-none sm:p-6">
                     <div className="flex items-start gap-4">
                       <div className="border border-border bg-secondary p-3 text-primary">
-                        <feature.icon className="h-6 w-6 text-primary-foreground" />
+                        <feature.icon className="h-6 w-6" />
                       </div>
                       <div className="flex-1">
                         <h3 className="text-lg font-bold mb-2">{feature.title}</h3>

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,6 +7,7 @@ import { ArrowLeft, ExternalLink, Home, Search, MapPin, Building } from "lucide-
 import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import svRealEstatePreview from "@/assets/sv-real-estate-preview.png";
 
 const SVRealEstate = () => {
   const navigate = useNavigate();
@@ -92,7 +94,7 @@ const SVRealEstate = () => {
           >
             <div className="group">
               <img
-                src="/assets/sv-real-estate-preview.png"
+                src={svRealEstatePreview}
                 alt="S.V. Real Estate Homepage Preview"
                 className="w-full border border-border shadow-elegant transition-transform duration-300 group-hover:scale-[1.005]"
               />
@@ -184,8 +186,6 @@ const SVRealEstate = () => {
           </div>
         </div>
       </section>
-      <Footer />
-
       {/* Tech Stack Section */}
       <section className="border-y border-border bg-secondary/30 py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -245,6 +245,7 @@ const SVRealEstate = () => {
           </motion.div>
         </div>
       </section>
+      <Footer />
     </div>
   );
 };

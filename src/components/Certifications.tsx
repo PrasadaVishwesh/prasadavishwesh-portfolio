@@ -97,9 +97,7 @@ const Certifications = () => {
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: 0.4 + idx * 0.1 }}
               >
-                <Card className="group h-full cursor-pointer rounded-none border-x-0 border-t-0 border-border bg-transparent p-5 shadow-none transition-colors duration-300 hover:bg-card/70 sm:p-6 lg:even:border-l"
-                  onClick={() => window.open(cert.link, "_blank")}
-                >
+                <Card className="group h-full rounded-none border-x-0 border-t-0 border-border bg-transparent p-5 shadow-none transition-colors duration-300 hover:bg-card/70 sm:p-6 lg:even:border-l">
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <motion.div 
                       className="border border-border bg-secondary p-3 text-primary transition-colors group-hover:border-primary/40"

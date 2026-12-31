@@ -15,12 +15,12 @@ const Hero = () => {
   return (
     <section id="hero" className="relative isolate overflow-hidden border-b border-border">
       <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
-      <div className="container mx-auto grid min-h-[calc(100svh-6.5rem)] max-w-6xl grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] items-center gap-x-6 gap-y-7 px-4 py-10 sm:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] sm:gap-x-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:px-8 lg:py-20">
+      <div className="container mx-auto grid min-h-[calc(100svh-6.5rem)] max-w-6xl grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-7 px-4 py-10 sm:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] sm:gap-x-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16 lg:px-8 lg:py-20">
         <motion.figure
           initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.7, ease: revealEase }}
-          className="relative order-1 row-span-2 mx-auto w-full max-w-[112px] sm:max-w-[170px] lg:order-2 lg:row-span-2 lg:max-w-sm"
+          className="relative order-1 col-start-2 row-span-2 mx-auto w-full max-w-[120px] sm:max-w-[170px] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:max-w-sm"
         >
           <div className="relative border border-border bg-card/60 p-1.5 sm:p-2">
             <img src={profileImage} alt="Prasada Vishwesh wearing blue-framed glasses and a light-blue shirt" className="aspect-[4/5] w-full object-cover object-[center_30%]" />
@@ -35,7 +35,7 @@ const Hero = () => {
           initial={reduceMotion ? false : "hidden"}
           animate="visible"
           variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-          className="order-2 min-w-0 lg:order-1"
+          className="order-2 col-start-1 row-start-1 min-w-0 lg:row-start-1"
         >
           <motion.p variants={reveal} className="mb-3 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase text-primary sm:mb-5 sm:text-xs">
             <span className="h-px w-5 bg-primary sm:w-7" /> Jatangi Y D M V <span className="text-muted-foreground">/ AI Engineer</span>
@@ -53,7 +53,7 @@ const Hero = () => {
           initial={reduceMotion ? false : "hidden"}
           animate="visible"
           variants={{ visible: { transition: { delayChildren: 0.2, staggerChildren: 0.1 } } }}
-          className="order-3 col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-2"
+          className="order-3 col-span-2 row-start-3 lg:col-span-1 lg:col-start-1 lg:row-start-2"
         >
           <motion.div variants={reveal} className="flex flex-wrap gap-2.5 sm:gap-3">
             <Button asChild size="lg" variant="hero"><a href="#projects">View projects <ArrowDown className="h-4 w-4" /></a></Button>

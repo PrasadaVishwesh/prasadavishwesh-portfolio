@@ -114,14 +114,12 @@ const Contact = () => {
               className="flex flex-wrap justify-center gap-4 text-sm"
             >
               <a href="mailto:jprasadvishweshnani@gmail.com" className="text-muted-foreground hover:text-accent transition-colors">
-                📧 jprasadvishweshnani@gmail.com
+                jprasadvishweshnani@gmail.com
               </a>
-              <span className="text-border">•</span>
               <a href="tel:+916305413841" className="text-muted-foreground hover:text-accent transition-colors">
-                📞 +91 6305413841
+                +91 6305413841
               </a>
-              <span className="text-border">•</span>
-              <span className="text-muted-foreground">📍 Greater Noida, India</span>
+              <span className="text-muted-foreground">Greater Noida, India</span>
             </motion.div>
           </div>
 
@@ -192,7 +190,7 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="Your name"
                       required
-                      className="border-input bg-background"
+                        className="border-input bg-background"
                     />
                   </div>
                   <div className="space-y-2">
@@ -205,7 +203,7 @@ const Contact = () => {
                       onChange={handleChange}
                       placeholder="your.email@example.com"
                       required
-                      className="border-input bg-background"
+                        className="border-input bg-background"
                     />
                   </div>
                   <div className="space-y-2">

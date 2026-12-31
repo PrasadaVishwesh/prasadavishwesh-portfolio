@@ -128,7 +128,7 @@ const Projects = () => {
             </motion.h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-0 border-y border-border lg:grid-cols-2 lg:gap-x-10">
+          <div className="grid grid-cols-1 gap-0 lg:grid-cols-2 lg:gap-x-10">
             {projects.map((project, idx) => (
               <motion.div
                 key={project.title}
@@ -167,7 +167,7 @@ const Projects = () => {
                         transition={{ delay: 0.6 + idx * 0.2 + outcomeIdx * 0.1 }}
                         className="flex items-start gap-2"
                       >
-                        <div className="h-1.5 w-1.5 rounded-full bg-accent mt-2 flex-shrink-0 animate-pulse" />
+                        <div className="mt-2 h-1 w-1 flex-shrink-0 bg-primary" />
                         <p className="text-sm text-muted-foreground leading-relaxed">{outcome}</p>
                       </motion.div>
                     ))}
@@ -183,7 +183,7 @@ const Projects = () => {
                       {project.metrics.map((metric, metricIdx) => (
                         <div key={metricIdx} className="flex-1 border-l border-primary/60 px-3 py-2">
                           <div className="text-xs text-muted-foreground mb-1">{metric.label}</div>
-                          <div className="text-xl font-bold text-accent">{metric.value}</div>
+                          <div className="text-xl font-bold text-primary">{metric.value}</div>
                         </div>
                       ))}
                     </motion.div>
